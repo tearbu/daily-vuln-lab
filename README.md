@@ -38,3 +38,5 @@ The limits are plain. These are one-sitting studies built from public sources, n
 - 2026-11-25 | CVE-2026-76466, unauthenticated root RCE in Cisco Expressway clusters, actively exploited and on the CISA KEV list | [2026-11-25-cve-2026-76466](2026-11-25-cve-2026-76466/)
 - 2026-11-26 | CVE-2026-134401, critical sandbox escape in Google Chrome via improper input validation in Variations, fixed in 158.0.8127.88 | [2026-11-26-cve-2026-134401](2026-11-26-cve-2026-134401/)
 - 2026-11-27 | CVE-2026-136706, critical SQL injection in DIGIT Core v2.9, unauthenticated, fixed in v2.9.3 | [2026-11-27-cve-2026-136706](2026-11-27-cve-2026-136706/)
+- 2026-11-28 | Malicious GGUF models on Hugging Face, chat template poisoning and hidden executables, 2,428 downloads | [2026-11-28-gguf-malware-hugging-face](2026-11-28-gguf-malware-hugging-face/)
+- 2026-11-29 | CVE-2026-99362, NFS2ROOT, pre-auth heap overflow in the Linux NFS server giving unauthenticated root, CVSS 9.8, fixed in 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1 | [2026-11-29-cve-2026-99362](2026-11-29-cve-2026-99362/)
