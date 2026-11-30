@@ -1,0 +1,55 @@
+$ python3 make_samples.py
+wrote /home/hatch/workspace/github-projects/daily-vuln-lab/2026-11-30-trojanmaxxing-vlm-backdoor/samples/clean (tensors: 5, values above 1.0 in magnitude: 0)
+wrote /home/hatch/workspace/github-projects/daily-vuln-lab/2026-11-30-trojanmaxxing-vlm-backdoor/samples/trojaned (tensors: 5, values above 1.0 in magnitude: 4)
+
+$ python3 scan_model.py samples/clean; echo exit=$?
+Static weight audit: samples/clean
+============================================================
+
+Files in model directory (2):
+  config.json
+  model.safetensors
+
+Weight file: model.safetensors
+  classifier.head.weight                     shape [4, 8]    n=32   max|w|=0.275 mean|w|=0.073 std=0.090 large-values=0
+  language_model.attn.q_proj.weight          shape [8, 8]    n=64   max|w|=0.313 mean|w|=0.081 std=0.103 large-values=0
+  language_model.attn.v_proj.weight          shape [8, 8]    n=64   max|w|=0.297 mean|w|=0.078 std=0.100 large-values=0
+  vision_encoder.layer0.weight               shape [8, 8]    n=64   max|w|=0.231 mean|w|=0.075 std=0.092 large-values=0
+  vision_encoder.layer1.weight               shape [8, 8]    n=64   max|w|=0.227 mean|w|=0.073 std=0.088 large-values=0
+
+Median largest weight across tensors: 0.275
+
+config.json: model_type=synthetic-guard-demo
+
+Findings:
+  none
+
+Verdict: CLEAN by this static check. No anomalous weights or files found. This does not prove the model is safe; check provenance and behavior too.
+exit=0
+
+$ python3 scan_model.py samples/trojaned; echo exit=$?
+Static weight audit: samples/trojaned
+============================================================
+
+Files in model directory (2):
+  config.json
+  model.safetensors
+
+Weight file: model.safetensors
+  classifier.head.weight                     shape [4, 8]    n=32   max|w|=0.275 mean|w|=0.078 std=0.093 large-values=0
+  language_model.attn.q_proj.weight          shape [8, 8]    n=64   max|w|=0.313 mean|w|=0.081 std=0.103 large-values=0
+  language_model.attn.v_proj.weight          shape [8, 8]    n=64   max|w|=5.044 mean|w|=0.387 std=1.212 large-values=4
+  vision_encoder.layer0.weight               shape [8, 8]    n=64   max|w|=0.231 mean|w|=0.075 std=0.092 large-values=0
+  vision_encoder.layer1.weight               shape [8, 8]    n=64   max|w|=0.227 mean|w|=0.073 std=0.088 large-values=0
+
+Median largest weight across tensors: 0.275
+
+config.json: model_type=synthetic-guard-demo
+
+Findings:
+  [!] Tensor language_model.attn.v_proj.weight has a largest weight of 5.044, 18.4x the model median of 0.275. A small group of very large values inside one tensor matches the shape of a localized weight edit.
+Notes:
+  [-] Tensor language_model.attn.v_proj.weight holds 4 value(s) far above its own typical magnitude, concentrated in a small part of the tensor.
+
+Verdict: SUSPICIOUS. Do not deploy this model. Compare it against a trusted copy, check the publisher, and probe its behavior before use.
+exit=1
