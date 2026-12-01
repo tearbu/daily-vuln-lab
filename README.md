@@ -41,3 +41,4 @@ The limits are plain. These are one-sitting studies built from public sources, n
 - 2026-11-28 | Malicious GGUF models on Hugging Face, chat template poisoning and hidden executables, 2,428 downloads | [2026-11-28-gguf-malware-hugging-face](2026-11-28-gguf-malware-hugging-face/)
 - 2026-11-29 | CVE-2026-99362, NFS2ROOT, pre-auth heap overflow in the Linux NFS server giving unauthenticated root, CVSS 9.8, fixed in 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1 | [2026-11-29-cve-2026-99362](2026-11-29-cve-2026-99362/)
 - 2026-11-30 | TrojanMaxxing, backdooring vision-language models by editing their weights directly, no CVE, attack success 93% to 100% on content moderation models | [2026-11-30-trojanmaxxing-vlm-backdoor](2026-11-30-trojanmaxxing-vlm-backdoor/)
+- 2026-12-01 | Milvus management port unauthenticated takeover, GHSA-v48h-wg8v-4qxq, CVSS 9.8, fixed in 2.6.25 and 3.0.3 | [2026-12-01-milvus-9091-auth-bypass](2026-12-01-milvus-9091-auth-bypass/)

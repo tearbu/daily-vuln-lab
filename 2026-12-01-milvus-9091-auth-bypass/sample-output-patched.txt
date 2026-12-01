@@ -1,0 +1,30 @@
+$ python3 check_milvus_9091.py --host 127.0.0.1 --port 19091 --version 2.6.25
+Milvus management-port exposure check: 127.0.0.1:19091
+============================================================
+
+[1] TCP connect to port 19091: OK, something is listening.
+
+[2] GET /management/config/get (harmless key), no credentials:
+    HTTP 401
+    The endpoint demanded authentication. Good.
+
+[3] GET /management/config/get with altered key spelling (common.security.defaultRootPass_word), no credentials:
+    HTTP 401
+    The endpoint demanded authentication. Good.
+
+[4] GET /management/config/alter, no credentials:
+    HTTP 401
+    The endpoint demanded authentication. Good.
+
+[5] GET /management/stop, no credentials:
+    HTTP 401
+    The endpoint demanded authentication. Good.
+
+[6] Version check for 2.6.25:
+    Version 2.6.25 is outside the affected ranges for the two new advisories. Check the older advisories too: CVE-2026-26190 affected releases before 2.5.27 and 2.6.10.
+
+Findings:
+  none
+
+Verdict: NOT EXPOSED by these checks. The management endpoints demanded authentication or were unreachable. This does not prove the cluster is fully patched; confirm the version against the fixed releases too.
+exit=0

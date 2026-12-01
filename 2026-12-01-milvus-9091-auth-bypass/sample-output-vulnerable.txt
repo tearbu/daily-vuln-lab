@@ -1,0 +1,34 @@
+$ python3 check_milvus_9091.py --host 127.0.0.1 --port 19091 --version 2.6.20
+Milvus management-port exposure check: 127.0.0.1:19091
+============================================================
+
+[1] TCP connect to port 19091: OK, something is listening.
+
+[2] GET /management/config/get (harmless key), no credentials:
+    HTTP 200
+    The management API answered anonymously and returned a configuration value.
+
+[3] GET /management/config/get with altered key spelling (common.security.defaultRootPass_word), no credentials:
+    HTTP 200
+    A value came back for the altered spelling. The deny list was bypassed. The value itself is not shown here.
+
+[4] GET /management/config/alter, no credentials:
+    HTTP 405
+    The route answered without authentication. On an affected cluster a POST here rewrites runtime config, including the switch that turns authentication off (GHSA-v48h-wg8v-4qxq). This check only sent a GET, so nothing was changed.
+
+[5] GET /management/stop, no credentials:
+    HTTP 405
+    The route answered without authentication. On an affected cluster this endpoint shuts components down (CVE-2026-69111). This check only sent a GET, so nothing was stopped.
+
+[6] Version check for 2.6.20:
+    Version 2.6.20 is in an affected range (2.6.16 to 2.6.25, or 3.0.0 to 3.0.3). Fixed in 2.6.25 and 3.0.3.
+
+Findings:
+  - config/get answers without authentication (management API open)
+  - key-spelling bypass returns a value for a sensitive key (GHSA-wmff-wfqp-j3gr pattern)
+  - config/alter route reachable without authentication
+  - stop route reachable without authentication
+  - version 2.6.20 is affected by GHSA-v48h-wg8v-4qxq and GHSA-wmff-wfqp-j3gr
+
+Verdict: EXPOSED. The management port answers unauthenticated requests. Upgrade to Milvus 2.6.25 or 3.0.3, and until then restrict port 9091 to trusted hosts only. Do not rely on milvus.yaml to tell you the truth: runtime overrides live in etcd and override the file.
+exit=2
