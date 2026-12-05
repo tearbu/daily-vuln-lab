@@ -1,0 +1,8 @@
+{
+  "model_type": "synthetic-guard-demo",
+  "architectures": [
+    "SyntheticGuardForImageClassification"
+  ],
+  "note": "Fictional sample config for the daily vuln lab. Not a real model.",
+  "sample_kind": "trojaned"
+}
