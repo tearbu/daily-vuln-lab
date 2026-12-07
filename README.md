@@ -47,3 +47,4 @@ The limits are plain. These are one-sitting studies built from public sources, n
 - 2026-12-04 | PLC2Shell, pre-auth RCE in the CODESYS Control Runtime, CVE-2026-127148, CVSS 9.8, 11 CVEs across the runtime and Visualization, 10M plus controllers affected | [2026-12-04-plc2shell-cve-2026-127148](2026-12-04-plc2shell-cve-2026-127148/)
 - 2026-12-05 | OpenEMR under active exploitation, eight CVEs led by CVE-2026-124469, CVSS 9.9 SQL injection in the Fee Sheet, 1,053 attacks on VulnCheck canaries, fixed in 8.3.0 and 8.5.0 | [2026-12-05-openemr-cve-2026-124469](2026-12-05-openemr-cve-2026-124469/)
 - 2026-12-06 | WP Rocket CVE-2026-125812, path traversal to RCE exploited in the wild, CVSS 9.8, fixed in 3.24.2 | [2026-12-06-cve-2026-125812](2026-12-06-cve-2026-125812/)
+- 2026-12-07 | CVE-2026-125690, critical RCE chain in TeamViewer clients, CVSS 10.0, no exploitation seen yet, fixed in 15.84.7 | [2026-12-07-cve-2026-125690](2026-12-07-cve-2026-125690/)
