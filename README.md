@@ -49,3 +49,5 @@ The limits are plain. These are one-sitting studies built from public sources, n
 - 2026-12-06 | WP Rocket CVE-2026-125812, path traversal to RCE exploited in the wild, CVSS 9.8, fixed in 3.24.2 | [2026-12-06-cve-2026-125812](2026-12-06-cve-2026-125812/)
 - 2026-12-07 | CVE-2026-125690, critical RCE chain in TeamViewer clients, CVSS 10.0, no exploitation seen yet, fixed in 15.84.7 | [2026-12-07-cve-2026-125690](2026-12-07-cve-2026-125690/)
 - 2026-12-08 | CVE-2026-145693, cross-site scripting in Exchange Server Outlook on the web, CVSS 9.3, actively exploited and on the CISA KEV list, mitigation only, no patch yet | [2026-12-08-cve-2026-145693](2026-12-08-cve-2026-145693/)
+- 2026-12-09 | CVE-2026-142748, NemesIIS, pre-auth RCE in ASP.NET on IIS, CVSS 9.8, actively exploited | [2026-12-09-cve-2026-142748](2026-12-09-cve-2026-142748/)
+- 2026-12-10 | CVE-2026-131530, Cisco Secure Email Gateway code injection through a crafted email, root command execution, Cisco rates it Critical despite a CVSS 6.5 base score, actively exploited, fixed in Anti-Spam engine 3.13.3-118 | [2026-12-10-cve-2026-131530](2026-12-10-cve-2026-131530/)
