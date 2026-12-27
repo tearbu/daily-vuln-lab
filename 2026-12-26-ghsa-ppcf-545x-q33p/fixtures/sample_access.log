@@ -1,0 +1,5 @@
+198.51.100.10 - - [25/Dec/2026:09:14:02 +0000] "GET /adminer.php HTTP/1.1" 200 4211
+198.51.100.11 - - [25/Dec/2026:09:15:44 +0000] "POST /adminer.php?pgsql=db.example&username=alice&db=orders HTTP/1.1" 302 512
+203.0.113.7 - - [25/Dec/2026:11:02:19 +0000] "POST /adminer.php?pgsql=203.0.113.99&username=sslmode%3Drequire+sslkey%3D%2Fproc%2Fself%2Ffd%2F6%3Ak&db=a%00 HTTP/1.1" 200 3980
+198.51.100.12 - - [25/Dec/2026:12:40:01 +0000] "GET /adminer.php?db=reports%00backup HTTP/1.1" 200 4102
+198.51.100.13 - - [26/Dec/2026:08:01:37 +0000] "POST /adminer.php?pgsql=db.example&username=bob&db=inventory HTTP/1.1" 302 498
